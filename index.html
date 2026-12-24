@@ -342,7 +342,37 @@
         <p class="fineprint">Klistra in det i ett DM eller mejl till ArosWebb så återkommer vi med din demo.</p>
       </div>
     </div>
+    <div class="wrap" style="margin-top:32px">
+      <div class="sec-head" style="margin-bottom:18px">
+        <h2>Boka en tid</h2>
+        <p>Välj dag och tid så bekräftar vi via SMS. Avbokning senast 24 timmar innan — annars debiteras 50 %.</p>
+      </div>
+      <form id="bookForm">
+        <label class="f"><span>Ditt namn</span><input type="text" id="bName" required placeholder="För- och efternamn"></label>
+        <label class="f"><span>Mobilnummer</span><input type="tel" id="bPhone" required placeholder="07x-xxx xx xx"></label>
+        <label class="f"><span>Företag</span><input type="text" id="bBiz" placeholder="Företagets namn"></label>
+        <label class="f"><span>Vad vill du boka?</span>
+          <select id="bWhat"><option>Demo-genomgång</option><option>Rådgivning</option><option>Annat</option></select>
+        </label>
+        <label class="f"><span>Dag</span><input type="date" id="bDate" required></label>
+        <label class="f"><span>Tid</span>
+          <select id="bTime"><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select>
+        </label>
+        <button class="btn" type="submit">Boka</button>
+        <p class="fineprint" id="bookMsg" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
+<script>
+document.getElementById('bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d={name:bName.value,phone:bPhone.value,biz:bBiz.value,what:bWhat.value,date:bDate.value,time:bTime.value};
+  bookMsg.textContent='Skickar…';
+  fetch('https://formsubmit.co/ajax/hej@aroswebb.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Ny bokning: '+d.what+' '+d.date+' '+d.time,namn:d.name,mobil:d.phone,foretag:d.biz,vad:d.what,dag:d.date,tid:d.time})})
+  .then(function(r){return r.json()}).then(function(){bookMsg.textContent='Tack '+d.name+'! Bokningen '+d.date+' kl '+d.time+' är mottagen. Bekräftelse kommer via SMS. Avbokning senast 24 timmar innan.';e.target.reset();})
+  .catch(function(){bookMsg.textContent='Något gick fel — ring oss på 076-686 87 28 så bokar vi direkt.';});
+});
+</script>
 </main>
 
 <footer>
