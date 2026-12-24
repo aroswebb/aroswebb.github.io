@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>ArosWebb — Hemsidor med onlinebokning för företag i Västerås</title>
+<meta name="description" content="ArosWebb bygger hemsidor med onlinebokning. Dina kunder bokar själva — du får en notis. Demo först, 7 års garanti, gratis domän och gratis SMS-påminnelser. Pilotpris 1 990 kr." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+</style>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#ffffff; --bg-soft:#f7f8fa; --ink:#171a21; --muted:#5a6270;
+    --line:#e3e6eb; --brand:#1a4fa3; --good:#177245;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  html{background:var(--bg)}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+    font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+  h1,h2,h3{line-height:1.15;margin:0;font-weight:700;letter-spacing:-.015em}
+  a{color:var(--brand)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px;width:100%}
+  header{background:var(--bg);border-bottom:1px solid var(--line);flex:none}
+  .nav{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:12px}
+  .logo{font-weight:700;font-size:1.2rem;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+  .logo span{color:var(--brand)}
+  .nav .where{color:var(--muted);font-size:.92rem}
+  .lang{display:flex;border:1px solid #c9ced8;border-radius:6px;overflow:hidden;margin-left:auto;flex:none}
+  .lang button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.85rem;font-weight:600;padding:7px 11px;cursor:pointer}
+  .lang button:hover{color:var(--ink)}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .nav .btn{padding:9px 18px}
+  .tabs{border-top:1px solid var(--line)}
+  .tabs .wrap{display:flex;gap:4px}
+  .tabs button{
+    border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);
+    font:inherit;font-weight:600;font-size:.97rem;padding:10px 14px;cursor:pointer;border-radius:0;
+    margin-bottom:-1px;white-space:nowrap;
+  }
+  .tabs button:hover{color:var(--ink)}
+  .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:6px;padding:12px 22px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+  .btn:hover{background:#000}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:#c9ced8}
+  .btn.ghost:hover{border-color:var(--ink);background:transparent}
+  main{flex:1;min-height:0;position:relative}
+  .panel{display:none;height:100%}
+  .panel.active{display:flex;flex-direction:column}
+  .panel .wrap{padding-top:28px;padding-bottom:28px;margin-top:auto;margin-bottom:auto}
+  .sec-head{max-width:42rem;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+  .sec-head p{color:var(--muted);font-size:1.04rem;margin:10px 0 0}
+  .hero>div{max-width:760px}
+  .hero h1{font-size:clamp(2.1rem,4.4vw,3.1rem)}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero p.lead{font-size:1.12rem;color:var(--muted);max-width:32rem;margin:20px 0 28px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-points{list-style:none;margin:32px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;color:var(--muted)}
+  .hero-points li{display:flex;gap:10px;align-items:flex-start}
+  .tick{flex:none;color:var(--good);font-weight:700}
+  .grid{display:grid;gap:34px 36px}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .card{border-top:1px solid #c9ced8;padding-top:18px}
+  .card h3{font-size:1.08rem;margin-bottom:8px}
+  .card p{color:var(--muted);margin:0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  .step{border-top:1px solid #c9ced8;padding-top:18px}
+  .step .num{color:var(--brand);font-weight:700;font-size:.95rem}
+  .step h3{margin:8px 0 6px;font-size:1.05rem}
+  .step p{color:var(--muted);margin:0}
+  .demo-link-note{margin-top:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);padding:18px 22px;color:var(--muted)}
+  .demo-link-note b{color:var(--ink)}
+  .price-card{display:flex;flex-direction:column}
+  .price-card.featured{border-top:2px solid var(--brand)}
+  .badge{color:var(--brand);font-weight:700;font-size:.88rem;margin-bottom:8px}
+  .price{font-weight:700;font-size:1.85rem;letter-spacing:-.02em;margin:6px 0 4px}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:500}
+  .price-card p{margin-bottom:24px}
+  .price-card .btn{margin-top:auto;align-self:flex-start}
+  .fineprint{color:var(--muted);font-size:.92rem;margin-top:24px;max-width:44rem}
+  details{border-top:1px solid var(--line)}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:600;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.25rem;color:var(--muted);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:0;padding:0 0 16px;color:var(--muted);max-width:46rem}
+  .field-label{font-size:.92rem;font-weight:600;margin-bottom:8px}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  label.f{display:block;font-weight:600;margin-bottom:14px}
+  label.f span{display:block;margin-bottom:6px}
+  input[type="text"], select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #c9ced8;border-radius:6px;padding:10px 13px}
+  input[type="text"]:focus, select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+  .msg-out{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;white-space:pre-wrap;font-size:.94rem;min-height:170px}
+  .copy-row{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;align-items:center}
+  .copied{color:var(--good);font-weight:600;display:none}
+  footer{flex:none;border-top:1px solid var(--line);padding:12px 0;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;gap:6px 24px;flex-wrap:wrap;justify-content:space-between}
+  @media (max-width:900px){
+    .grid.c3{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .contact{grid-template-columns:1fr;gap:22px}
+    .nav .where{display:none}
+  }
+  @media (max-width:640px){
+    body{font-size:15.5px}
+    .wrap{padding:0 18px}
+    .nav{padding-top:8px;padding-bottom:8px;gap:10px}
+    .nav .btn{padding:7px 14px;font-size:.92rem}
+    .lang button{padding:6px 9px}
+    .tabs .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:0 2px}
+    .tabs button{padding:10px 1px;font-size:.8rem;text-align:center}
+    footer{display:none}
+    .hero h1{font-size:2rem}
+    .hero p.lead{font-size:1.02rem;margin:14px 0 20px}
+    .hero-points{margin-top:26px}
+    .panel .wrap{padding-top:14px;padding-bottom:14px}
+    .sec-head{margin-bottom:14px}
+    .sec-head h2{font-size:1.35rem}
+    .sec-head p{font-size:.92rem;margin-top:6px}
+    .grid{gap:14px 18px}
+    .card{padding-top:10px}
+    .card h3{font-size:.97rem;margin-bottom:3px}
+    .card p{font-size:.88rem;line-height:1.4}
+    .steps{gap:16px 18px;grid-template-columns:1fr}
+    .step{padding-top:10px}
+    .step h3{font-size:.97rem;margin:4px 0}
+    .step p{font-size:.88rem;line-height:1.4}
+    .demo-link-note{margin-top:16px;padding:12px 14px;font-size:.9rem}
+    .grid.c3.prices{grid-template-columns:1fr;gap:10px}
+    .price-card{padding-top:10px}
+    .price-card .badge{display:inline-block;margin:0 8px 0 0;font-size:.82rem}
+    .price-card h3{display:inline-block;margin-right:10px}
+    .price{display:inline-block;font-size:1.2rem;margin:0}
+    .price-card p{margin:6px 0 10px}
+    .price-card .btn{padding:7px 16px;font-size:.92rem}
+    #panel-pris .fineprint{display:none}
+    summary{padding:12px 0}
+    details p{font-size:.94rem;padding-bottom:12px}
+    .contact{gap:16px}
+    .contact .sec-head{margin-bottom:10px}
+    .contact .sec-head p{display:none}
+    input[type="text"], select{padding:8px 11px}
+    .copy-row{margin-top:10px}
+    .copy-row .btn{padding:9px 16px}
+    .contact>div:first-child{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+    .contact>div:first-child .sec-head{grid-column:1/-1}
+    .contact>div:first-child label.f:nth-of-type(1),
+    .contact>div:first-child label.f:nth-of-type(4){grid-column:1/-1}
+    label.f{margin-bottom:8px}
+    label.f span{margin-bottom:3px;font-size:.9rem}
+    .msg-out{min-height:0;font-size:.87rem;line-height:1.45;padding:11px}
+    .contact .fineprint{display:none}
+  }
+  @media (max-height:700px) and (min-width:641px){
+    .panel .wrap{padding-top:18px;padding-bottom:18px}
+    .sec-head{margin-bottom:22px}
+    .hero-points{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" data-goto="hem">Aros<span>Webb</span></a>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="btn" type="button" data-goto="kontakt">Få en demo</button>
+  </div>
+  <div class="tabs">
+    <div class="wrap" role="tablist" aria-label="Sidor" id="tablist">
+      <button role="tab" aria-selected="true" data-tab="hem" id="tab-hem" aria-controls="panel-hem">Hem</button>
+      <button role="tab" aria-selected="false" data-tab="loftet" id="tab-loftet" aria-controls="panel-loftet">Löftet</button>
+      <button role="tab" aria-selected="false" data-tab="sa-funkar-det" id="tab-sa-funkar-det" aria-controls="panel-sa-funkar-det">Så funkar</button>
+      <button role="tab" aria-selected="false" data-tab="pris" id="tab-pris" aria-controls="panel-pris">Pris</button>
+      <button role="tab" aria-selected="false" data-tab="faq" id="tab-faq" aria-controls="panel-faq">Frågor</button>
+      <button role="tab" aria-selected="false" data-tab="kontakt" id="tab-kontakt" aria-controls="panel-kontakt">Kontakt</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="panel active" id="panel-hem" role="tabpanel" aria-labelledby="tab-hem">
+    <div class="wrap hero">
+      <div>
+        <h1>Dina kunder bokar själva. <em>Du får en notis.</em></h1>
+        <p class="lead">ArosWebb bygger hemsidor med onlinebokning. Mindre meddelanden att svara på. Fler bokningar som sköter sig själva — även när du inte jobbar.</p>
+        <div class="cta-row">
+          <button class="btn" type="button" data-goto="kontakt">Bygg min demo</button>
+          <button class="btn ghost" type="button" data-goto="pris">Se priset</button>
+        </div>
+        <ul class="hero-points">
+          <li><span class="tick">✓</span> Demo först, betala sen — du ser din sida innan du bestämmer dig</li>
+          <li><span class="tick">✓</span> 7 års garanti, med gratis domän och gratis SMS-påminnelser</li>
+          <li><span class="tick">✓</span> Priset låst så länge du är kund · Pilotpris 1 990 kr</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-loftet" role="tabpanel" aria-labelledby="tab-loftet">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>7 års garanti. Och kvällarna är dina.</h2>
+        <p>Vi lovar inte en lista med funktioner. Vi lovar en vardag som känns lättare — och står för det i sju år.</p>
+      </div>
+      <div class="grid c3">
+        <div class="card">
+          <h3>7 års garanti</h3>
+          <p>Sidan och bokningen ska fungera. Går något sönder fixar vi det utan kostnad, så länge abonnemanget är aktivt.</p>
+        </div>
+        <div class="card">
+          <h3>Gratis domän i 7 år</h3>
+          <p>Din domän ingår betald i sju år — och den står på dig. Vill du lämna tar du den med dig.</p>
+        </div>
+        <div class="card">
+          <h3>Gratis SMS-påminnelser</h3>
+          <p>Kunderna påminns i tid, utan kostnad per sms. Avbokningsreglerna framgår tydligt i varje påminnelse.</p>
+        </div>
+        <div class="card">
+          <h3>Demo först, betala sen</h3>
+          <p>Du ser och testar din sida innan du betalar en krona. Sen bestämmer du. Inga löften i luften.</p>
+        </div>
+        <div class="card">
+          <h3>Priset låst</h3>
+          <p>Månadspriset höjs inte så länge du är kund. Det du börjar på är det du fortsätter på.</p>
+        </div>
+        <div class="card">
+          <h3>Kvällarna är dina igen</h3>
+          <p>Bokningarna sköter sig själva medan du är ledig. Du svarar inte längre på samma frågor om och om igen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-sa-funkar-det" role="tabpanel" aria-labelledby="tab-sa-funkar-det">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Du ser demon först. Sen bestämmer du.</h2>
+        <p>Inga säljmöten. Vi bygger först — du testar i mobilen och säger ja eller nej.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">Steg 1</div><h3>Vi bygger din demo</h3><p>Utifrån ditt företag, dina tjänster och dina priser. Bara för dig — den listas inte publikt.</p></div>
+        <div class="step"><div class="num">Steg 2</div><h3>Du testar i mobilen</h3><p>Klicka igenom det precis som dina kunder skulle göra. Säg vad som ska ändras.</p></div>
+        <div class="step"><div class="num">Steg 3</div><h3>Du säger ja eller nej</h3><p>Vill du köra skarpt sätter vi upp allt för pilotpriset 1 990 kr. Vill du inte, så är det bra så.</p></div>
+      </div>
+      <p class="demo-link-note"><b>Varje demo får en egen, personlig länk</b> — till exempel <b>aroswebb.com/dittforetag</b>. Den skickas direkt till dig och du testar allt i mobilen, utan att ladda ner något.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-pris" role="tabpanel" aria-labelledby="tab-pris">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Pris</h2>
+        <p>Börja med piloten. 7 års garanti, gratis domän och gratis SMS-påminnelser ingår — och priset är låst så länge du är kund.</p>
+      </div>
+      <div class="grid c3 prices">
+        <div class="card price-card">
+          <h3>Pilot</h3>
+          <div class="price">1 990 kr <small>engångs</small></div>
+          <p>Kom igång och testa skarpt. Din sida, din bokning, klart att använda.</p>
+          <button class="btn ghost" type="button" data-goto="kontakt">Starta med pilot</button>
+        </div>
+        <div class="card price-card featured">
+          <span class="badge">Populärast</span>
+          <h3>Plus</h3>
+          <div class="price">990 kr <small>/månad</small></div>
+          <p>Mer avlastning i vardagen, för dig som vill svara på färre frågor.</p>
+          <button class="btn" type="button" data-goto="kontakt">Välj Plus</button>
+        </div>
+        <div class="card price-card">
+          <h3>Pro</h3>
+          <div class="price">1 990 kr <small>/månad</small></div>
+          <p>Ännu mer hjälp runt verksamheten — en extra hand, helt enkelt.</p>
+          <button class="btn ghost" type="button" data-goto="kontakt">Välj Pro</button>
+        </div>
+      </div>
+      <p class="fineprint">Garantin, den gratis domänen och SMS-påminnelserna gäller så länge abonnemanget är aktivt. Exakt vad som ingår i varje nivå går vi igenom personligen, utifrån vad just du behöver. Demon ser du alltid först — innan du bestämmer dig för något.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq">
+    <div class="wrap">
+      <div class="sec-head"><h2>Vanliga frågor</h2></div>
+      <details><summary>Vad innebär 7 års garanti?</summary><p>Att sidan och bokningen ska fungera — går något sönder fixar vi det utan kostnad. Domänen ingår betald i sju år och SMS-påminnelserna är gratis. Allt gäller så länge abonnemanget är aktivt, och månadspriset höjs inte så länge du är kund.</p></details>
+      <details><summary>Jag har redan Instagram — räcker inte det?</summary><p>Instagram är bra för att synas, men bokning i DM betyder att du svarar manuellt på varje förfrågan, även på kvällar och helger. Med en egen bokningssida bokar kunden själv och du får bara en notis när det är klart.</p></details>
+      <details><summary>Vad kostar det totalt?</summary><p>Piloten kostar 1 990 kr som engångspris för att komma igång. Vill du ha mer avlastning i vardagen väljer du Plus (990 kr/mån) eller Pro (1 990 kr/mån). Vad som passar just dig går vi igenom innan du bestämmer dig.</p></details>
+      <details><summary>Måste jag binda mig länge?</summary><p>Nej. Börja med piloten, testa skarpt, och fortsätt bara om det sparar dig tid.</p></details>
+      <details><summary>Jag är inte teknisk. Klarar jag det här?</summary><p>Det är hela poängen — du ska inte behöva vara det. Vi sätter upp allt, och bokningarna kommer till dig precis som du är van.</p></details>
+      <details><summary>Hur får jag min demo?</summary><p>Vi bygger den utifrån ditt företag och skickar en personlig länk, till exempel aroswebb.com/dittforetag. Du öppnar den i mobilen och testar som en kund skulle göra.</p></details>
+      <details><summary>Vad händer om jag säger nej efter demon?</summary><p>Ingenting. Demon är till för att du ska kunna se och testa innan du bestämmer dig. Säger du nej tack är det helt okej.</p></details>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-kontakt" role="tabpanel" aria-labelledby="tab-kontakt">
+    <div class="wrap contact">
+      <div>
+        <div class="sec-head" style="margin-bottom:18px">
+          <h2>Vill du se din demo?</h2>
+          <p>Fyll i lite om ditt företag så skapas ett färdigt meddelande att skicka till oss via DM eller mejl.</p>
+        </div>
+        <label class="f"><span>Företagets namn</span><input type="text" id="fBiz" placeholder="T.ex. Ditt företag AB"></label>
+        <label class="f"><span>Vad är du ute efter?</span>
+          <select id="fNeed">
+            <option>En hemsida med onlinebokning</option>
+            <option>Mer avlastning i vardagen</option>
+            <option>Vet inte än — visa demon först</option>
+            <option>Annat</option>
+          </select>
+        </label>
+        <label class="f"><span>Bokar idag via</span>
+          <select id="fToday">
+            <option>Via Instagram DM</option><option>Via telefon</option><option>Via Facebook</option>
+            <option>Drop-in / på plats</option><option>Annat</option>
+          </select>
+        </label>
+        <label class="f"><span>Instagram / hemsida</span><input type="text" id="fLink" placeholder="@dittkonto"></label>
+      </div>
+      <div>
+        <div class="field-label">Ditt meddelande</div>
+        <div class="msg-out" id="msgOut" aria-live="polite"></div>
+        <div class="copy-row">
+          <button class="btn" id="copyBtn" type="button">Kopiera meddelandet</button>
+          <span class="copied" id="copiedMsg">Kopierat ✓</span>
+        </div>
+        <p class="fineprint">Klistra in det i ett DM eller mejl till ArosWebb så återkommer vi med din demo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>7 års garanti · Gratis domän · Gratis SMS-påminnelser · Demo först · Pilotpris 1 990 kr</span>
+    <span><a href="mailto:hej@aroswebb.com">hej@aroswebb.com</a> · <a href="tel:+46766868728">076-686 87 28</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- Language: .se = Swedish, .com = English, otherwise the
+     visitor's browser language. ?lang=sv / ?lang=en overrides, and the
+     SV/EN switch in the header changes it any time. ---------- */
+  var T = {
+    "Få en demo":"Get a demo",
+    "Hem":"Home",
+    "Löftet":"The promise",
+    "Så funkar":"How it works",
+    "Pris":"Pricing",
+    "Frågor":"FAQ",
+    "Kontakt":"Contact",
+    "Dina kunder bokar själva.":"Your customers book themselves.",
+    "Du får en notis.":"You get a notification.",
+    "ArosWebb bygger hemsidor med onlinebokning. Mindre meddelanden att svara på. Fler bokningar som sköter sig själva — även när du inte jobbar.":"ArosWebb builds websites with online booking. Fewer messages to answer. More bookings that take care of themselves — even when you're not working.",
+    "Bygg min demo":"Build my demo",
+    "Se priset":"See pricing",
+    "Demo först, betala sen — du ser din sida innan du bestämmer dig":"Demo first, pay later — you see your site before you decide",
+    "7 års garanti, med gratis domän och gratis SMS-påminnelser":"7-year guarantee, with a free domain and free SMS reminders",
+    "Priset låst så länge du är kund · Pilotpris 1 990 kr":"Price locked for as long as you're a customer · Pilot price SEK 1,990",
+    "7 års garanti. Och kvällarna är dina.":"A 7-year guarantee. And your evenings are yours.",
+    "Vi lovar inte en lista med funktioner. Vi lovar en vardag som känns lättare — och står för det i sju år.":"We don't promise a list of features. We promise a working day that feels lighter — and we stand behind it for seven years.",
+    "7 års garanti":"7-year guarantee",
+    "Sidan och bokningen ska fungera. Går något sönder fixar vi det utan kostnad, så länge abonnemanget är aktivt.":"Your site and booking will work. If something breaks, we fix it free of charge, as long as your subscription is active.",
+    "Gratis domän i 7 år":"Free domain for 7 years",
+    "Din domän ingår betald i sju år — och den står på dig. Vill du lämna tar du den med dig.":"Your domain is included, paid for seven years — and it's registered to you. If you ever leave, you take it with you.",
+    "Gratis SMS-påminnelser":"Free SMS reminders",
+    "Kunderna påminns i tid, utan kostnad per sms. Avbokningsreglerna framgår tydligt i varje påminnelse.":"Your customers get reminded in time, at no cost per text. The cancellation policy is stated clearly in every reminder.",
+    "Demo först, betala sen":"Demo first, pay later",
+    "Du ser och testar din sida innan du betalar en krona. Sen bestämmer du. Inga löften i luften.":"You see and test your site before you pay a krona. Then you decide. No empty promises.",
+    "Priset låst":"Price locked",
+    "Månadspriset höjs inte så länge du är kund. Det du börjar på är det du fortsätter på.":"Your monthly price never goes up while you're a customer. What you start at is what you stay at.",
+    "Kvällarna är dina igen":"Your evenings are yours again",
+    "Bokningarna sköter sig själva medan du är ledig. Du svarar inte längre på samma frågor om och om igen.":"Bookings take care of themselves while you're off. No more answering the same questions over and over.",
+    "Du ser demon först. Sen bestämmer du.":"You see the demo first. Then you decide.",
+    "Inga säljmöten. Vi bygger först — du testar i mobilen och säger ja eller nej.":"No sales meetings. We build first — you test it on your phone and say yes or no.",
+    "Steg 1":"Step 1",
+    "Steg 2":"Step 2",
+    "Steg 3":"Step 3",
+    "Vi bygger din demo":"We build your demo",
+    "Utifrån ditt företag, dina tjänster och dina priser. Bara för dig — den listas inte publikt.":"Based on your business, your services and your prices. Just for you — it's not listed publicly.",
+    "Du testar i mobilen":"You test it on your phone",
+    "Klicka igenom det precis som dina kunder skulle göra. Säg vad som ska ändras.":"Click through it exactly like your customers would. Tell us what to change.",
+    "Du säger ja eller nej":"You say yes or no",
+    "Vill du köra skarpt sätter vi upp allt för pilotpriset 1 990 kr. Vill du inte, så är det bra så.":"Want to go live? We set everything up for the pilot price of SEK 1,990. If not, that's fine too.",
+    "Varje demo får en egen, personlig länk":"Every demo gets its own personal link",
+    "— till exempel":"— for example",
+    "aroswebb.com/dittforetag":"aroswebb.com/yourbusiness",
+    ". Den skickas direkt till dig och du testar allt i mobilen, utan att ladda ner något.":". It's sent straight to you and you test everything on your phone, without downloading anything.",
+    "Börja med piloten. 7 års garanti, gratis domän och gratis SMS-påminnelser ingår — och priset är låst så länge du är kund.":"Start with the pilot. The 7-year guarantee, free domain and free SMS reminders are included — and your price is locked for as long as you're a customer.",
+    "1 990 kr":"SEK 1,990",
+    "990 kr":"SEK 990",
+    "engångs":"one-time",
+    "/månad":"/month",
+    "Kom igång och testa skarpt. Din sida, din bokning, klart att använda.":"Get started and try it for real. Your site, your booking, ready to use.",
+    "Starta med pilot":"Start with the pilot",
+    "Populärast":"Most popular",
+    "Mer avlastning i vardagen, för dig som vill svara på färre frågor.":"More help in your day-to-day, for when you want to answer fewer questions.",
+    "Välj Plus":"Choose Plus",
+    "Ännu mer hjälp runt verksamheten — en extra hand, helt enkelt.":"Even more help around the business — an extra pair of hands, simply put.",
+    "Välj Pro":"Choose Pro",
+    "Garantin, den gratis domänen och SMS-påminnelserna gäller så länge abonnemanget är aktivt. Exakt vad som ingår i varje nivå går vi igenom personligen, utifrån vad just du behöver. Demon ser du alltid först — innan du bestämmer dig för något.":"The guarantee, the free domain and the SMS reminders apply as long as your subscription is active. Exactly what's included in each tier is something we go through personally, based on what you need. You always see the demo first — before you commit to anything.",
+    "Vanliga frågor":"Frequently asked questions",
+    "Vad innebär 7 års garanti?":"What does the 7-year guarantee mean?",
+    "Att sidan och bokningen ska fungera — går något sönder fixar vi det utan kostnad. Domänen ingår betald i sju år och SMS-påminnelserna är gratis. Allt gäller så länge abonnemanget är aktivt, och månadspriset höjs inte så länge du är kund.":"That your site and booking will work — if something breaks, we fix it free of charge. The domain is included, paid for seven years, and SMS reminders are free. It all applies as long as your subscription is active, and your monthly price never goes up while you're a customer.",
+    "Jag har redan Instagram — räcker inte det?":"I already have Instagram — isn't that enough?",
+    "Instagram är bra för att synas, men bokning i DM betyder att du svarar manuellt på varje förfrågan, även på kvällar och helger. Med en egen bokningssida bokar kunden själv och du får bara en notis när det är klart.":"Instagram is great for being seen, but booking via DM means you answer every request manually, evenings and weekends included. With your own booking page, the customer books themselves and you just get a notification when it's done.",
+    "Vad kostar det totalt?":"What does it cost in total?",
+    "Piloten kostar 1 990 kr som engångspris för att komma igång. Vill du ha mer avlastning i vardagen väljer du Plus (990 kr/mån) eller Pro (1 990 kr/mån). Vad som passar just dig går vi igenom innan du bestämmer dig.":"The pilot costs SEK 1,990 as a one-time price to get started. If you want more help day-to-day, choose Plus (SEK 990/month) or Pro (SEK 1,990/month). What suits you is something we go through before you decide.",
+    "Måste jag binda mig länge?":"Do I have to commit for a long time?",
+    "Nej. Börja med piloten, testa skarpt, och fortsätt bara om det sparar dig tid.":"No. Start with the pilot, try it for real, and continue only if it saves you time.",
+    "Jag är inte teknisk. Klarar jag det här?":"I'm not technical. Can I handle this?",
+    "Det är hela poängen — du ska inte behöva vara det. Vi sätter upp allt, och bokningarna kommer till dig precis som du är van.":"That's the whole point — you shouldn't have to be. We set everything up, and bookings reach you just like you're used to.",
+    "Hur får jag min demo?":"How do I get my demo?",
+    "Vi bygger den utifrån ditt företag och skickar en personlig länk, till exempel aroswebb.com/dittforetag. Du öppnar den i mobilen och testar som en kund skulle göra.":"We build it around your business and send you a personal link, for example aroswebb.com/yourbusiness. You open it on your phone and test it like a customer would.",
+    "Vad händer om jag säger nej efter demon?":"What happens if I say no after the demo?",
+    "Ingenting. Demon är till för att du ska kunna se och testa innan du bestämmer dig. Säger du nej tack är det helt okej.":"Nothing. The demo exists so you can see and test before deciding. Saying no thanks is completely fine.",
+    "Vill du se din demo?":"Want to see your demo?",
+    "Fyll i lite om ditt företag så skapas ett färdigt meddelande att skicka till oss via DM eller mejl.":"Tell us a little about your business and we'll draft a ready-to-send message for you to send us by DM or email.",
+    "Företagets namn":"Business name",
+    "Vad är du ute efter?":"What are you looking for?",
+    "En hemsida med onlinebokning":"A website with online booking",
+    "Mer avlastning i vardagen":"More help in my day-to-day",
+    "Vet inte än — visa demon först":"Not sure yet — show me the demo first",
+    "Annat":"Other",
+    "Bokar idag via":"Customers book today via",
+    "Via Instagram DM":"Instagram DM",
+    "Via telefon":"Phone",
+    "Via Facebook":"Facebook",
+    "Drop-in / på plats":"Walk-ins / on site",
+    "Instagram / hemsida":"Instagram / website",
+    "Ditt meddelande":"Your message",
+    "Kopiera meddelandet":"Copy the message",
+    "Kopierat ✓":"Copied ✓",
+    "Klistra in det i ett DM eller mejl till ArosWebb så återkommer vi med din demo.":"Paste it into a DM or email to ArosWebb and we'll get back to you with your demo.",
+    "7 års garanti · Gratis domän · Gratis SMS-påminnelser · Demo först · Pilotpris 1 990 kr":"7-year guarantee · Free domain · Free SMS reminders · Demo first · Pilot price SEK 1,990"
+  };
+  var PH = { "T.ex. Ditt företag AB":"E.g. Your Company", "@dittkonto":"@youraccount" };
+  var META = {
+    sv:{ title:"ArosWebb — Hemsidor med onlinebokning för företag i Västerås",
+         desc:"ArosWebb bygger hemsidor med onlinebokning. Dina kunder bokar själva — du får en notis. Demo först, 7 års garanti, gratis domän och gratis SMS-påminnelser. Pilotpris 1 990 kr.",
+         tabs:"Sidor" },
+    en:{ title:"ArosWebb — Websites with online booking for small businesses",
+         desc:"ArosWebb builds websites with online booking. Your customers book themselves — you get a notification. Demo first, 7-year guarantee, free domain and free SMS reminders. Pilot price SEK 1,990.",
+         tabs:"Pages" }
+  };
+  var lang = "sv";
+  var textNodes = [];
+  (function collect(){
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentNode;
+      if (!p || p.closest("script, style, #msgOut")) continue;
+      if (n.nodeValue.trim()) textNodes.push({ node:n, orig:n.nodeValue });
+    }
+  })();
+  var phNodes = Array.prototype.slice.call(document.querySelectorAll("[placeholder]")).map(function(el){
+    return { el:el, orig:el.getAttribute("placeholder") };
+  });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button[data-tab]"));
+  function showTab(name){
+    tabs.forEach(function(t){
+      t.setAttribute("aria-selected", t.getAttribute("data-tab") === name ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".panel"), function(p){
+      p.classList.toggle("active", p.id === "panel-" + name);
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function(el){
+    el.addEventListener("click", function(ev){
+      ev.preventDefault();
+      showTab(el.getAttribute("data-goto"));
+    });
+  });
+  var faqs = Array.prototype.slice.call(document.querySelectorAll("#panel-faq details"));
+  faqs.forEach(function(d){
+    d.addEventListener("toggle", function(){
+      if (d.open) faqs.forEach(function(o){ if (o !== d) o.open = false; });
+    });
+  });
+  var fBiz = document.getElementById("fBiz"), fNeed = document.getElementById("fNeed"),
+      fToday = document.getElementById("fToday"), fLink = document.getElementById("fLink"),
+      msgOut = document.getElementById("msgOut");
+  var NEED = {
+    sv:["en hemsida med onlinebokning","mer avlastning i vardagen","vet inte än — visa demon först","annat"],
+    en:["a website with online booking","more help in my day-to-day","not sure yet — show me the demo first","something else"]
+  };
+  var TODAY = {
+    sv:["via Instagram DM","via telefon","via Facebook","drop-in / på plats","annat"],
+    en:["via Instagram DM","by phone","via Facebook","as walk-ins / on site","in another way"]
+  };
+  function buildMsg(){
+    var biz = fBiz.value.trim() || (lang === "en" ? "[my business]" : "[mitt företag]");
+    var link = fLink.value.trim();
+    var need = NEED[lang][fNeed.selectedIndex] || NEED[lang][0];
+    var today = TODAY[lang][fToday.selectedIndex] || TODAY[lang][0];
+    var lines;
+    if (lang === "en") {
+      lines = [
+        "Hi ArosWebb!",
+        "",
+        "I run " + biz + ". Today my customers book " + today +
+          ", and I'm interested in: " + need + ".",
+        link ? "You can find us here today: " + link : "",
+        "",
+        "Please build me a demo so I can test it on my phone. The pilot price of SEK 1,990 sounds interesting if it suits us.",
+        "",
+        "Best regards"
+      ];
+    } else {
+      lines = [
+        "Hej ArosWebb!",
+        "",
+        "Jag driver " + biz + " i Västerås. Idag bokar mina kunder " + today +
+          ", och jag är intresserad av: " + need + ".",
+        link ? "Här hittar ni oss idag: " + link : "",
+        "",
+        "Bygg gärna en demo så testar jag den i mobilen. Pilotpriset 1 990 kr låter intressant om det passar oss.",
+        "",
+        "Mvh"
+      ];
+    }
+    lines = lines.filter(function(l, i, a){ return !(l === "" && a[i-1] === ""); });
+    msgOut.textContent = lines.join("\n");
+  }
+  [fBiz, fNeed, fToday, fLink].forEach(function(el){
+    el.addEventListener("input", buildMsg);
+    el.addEventListener("change", buildMsg);
+  });
+
+  function applyLang(next){
+    lang = next === "en" ? "en" : "sv";
+    document.documentElement.lang = lang;
+    textNodes.forEach(function(item){
+      var key = item.orig.trim();
+      if (lang === "en" && T[key]) {
+        var lead = item.orig.match(/^\s*/)[0], trail = item.orig.match(/\s*$/)[0];
+        item.node.nodeValue = lead + T[key] + trail;
+      } else {
+        item.node.nodeValue = item.orig;
+      }
+    });
+    phNodes.forEach(function(item){
+      item.el.setAttribute("placeholder", lang === "en" && PH[item.orig] ? PH[item.orig] : item.orig);
+    });
+    document.title = META[lang].title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", META[lang].desc);
+    document.getElementById("tablist").setAttribute("aria-label", META[lang].tabs);
+    Array.prototype.forEach.call(document.querySelectorAll(".lang button[data-lang]"), function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    buildMsg();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".lang button[data-lang]"), function(b){
+    b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
+  });
+  (function initLang(){
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get("lang"); } catch(e){}
+    var host = (window.location.hostname || "").toLowerCase();
+    if (q === "sv" || q === "en") applyLang(q);
+    else if (/\.se$/.test(host)) applyLang("sv");
+    else if (/\.com$/.test(host)) applyLang("en");
+    else applyLang(((navigator.language || "sv").toLowerCase().indexOf("sv") === 0) ? "sv" : "en");
+  })();
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var done = function(){
+      var m = document.getElementById("copiedMsg");
+      m.style.display = "inline";
+      setTimeout(function(){ m.style.display = "none"; }, 2500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msgOut.textContent).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = msgOut.textContent; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
